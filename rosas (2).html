@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Rosas - El Arte y Significado de la Rosa</title>
+    <style>
+        /* Fondo súper colorido con un degradado vivo y dinámico */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(-45deg, #ff0844, #ffb199, #96deda, #7f7fd5);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: #ffffff;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Bloques de contenido estéticos: oscuros con efecto cristal */
+        header, section, footer {
+            background: rgba(30, 20, 25, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 4px solid #ff0844;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        h2, h3 {
+            color: #ff6b8b;
+            margin-top: 0;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        p, li, label {
+            color: #f5f7fa;
+            font-size: 16px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Estilo para las 4 imágenes integradas directas en el código */
+        .foto-rosa {
+            width: 100%;
+            max-width: 450px;
+            height: 350px;
+            margin: 25px auto;
+            display: block;
+            border-radius: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .foto-rosa:hover {
+            transform: scale(1.03);
+            border-color: #ff0844;
+        }
+
+        /* Estilos del Formulario Completo */
+        form {
+            display: block;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .grupo-campo {
+            margin-bottom: 25px;
+        }
+
+        .grupo-opciones {
+            margin-top: 8px;
+        }
+
+        .grupo-opciones label {
+            display: inline-block;
+            margin-right: 15px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        /* Estilos para inputs, select y textarea */
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(255, 107, 139, 0.4);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff0844;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 6px;
+            accent-color: #ff0844;
+            transform: scale(1.1);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #ff0844;
+        }
+
+        select option {
+            background: #1e1419;
+            color: #ffffff;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-enviar {
+            background: linear-gradient(45deg, #ff0844, #ff6b8b);
+            color: white;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 8, 68, 0.4);
+        }
+
+        .btn-enviar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 8, 68, 0.6);
+        }
+
+        /* Contenedor del Mapa Interactivo */
+        .mapa-contenedor {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-top: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .mapa-contenedor iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 14px;
+            color: #d3d3d3;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>El Fascinante Universo de las Rosas</h1>
+        <p>Explora la historia, variedades botánicas, cuidados esenciales y el profundo simbolismo de la flor más icónica del mundo.</p>
+    </header>
+
+    <section>
+        <h2>1. Origen e Historia Botánica</h2>
+        <p>La rosa es mucho más que una simple flor; es un símbolo milenario que ha acompañado a la humanidad desde civilizaciones antiguas. Pertenece a la familia de las <strong>Rosáceas</strong>, y los fósiles más antiguos encontrados de esta planta datan de hace más de 30 millones de años. Cultivadas originalmente en Asia Central, las rosas se expandieron rápidamente hacia el Mediterráneo gracias a los persas, griegos y romanos, quienes las utilizaban para ornamentar palacios, crear esencias aromáticas y para usos medicinales.</p>
+        
+        <svg class="foto-rosa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 350">
+            <rect width="100%" height="100%" fill="#1e1216"/>
+            <path d="M200,160 Q180,260 210,350" stroke="#2d6a4f" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M190,240 Q110,220 140,190 Q170,190 192,230" fill="#40916c"/>
+            <path d="M205,270 Q280,260 260,220 Q220,210 205,260" fill="#40916c"/>
+            <circle cx="200" cy="150" r="75" fill="#a0001c"/>
+            <path d="M140,130 Q160,80 200,90 Q240,80 260,130 Q200,160 140,130 Z" fill="#bd082c"/>
+            <path d="M135,140 Q120,190 170,210 Q200,170 135,140 Z" fill="#e61943"/>
+            <path d="M265,140 Q280,190 230,210 Q200,170 265,140 Z" fill="#bd082c"/>
+            <path d="M160,150 Q200,220 240,150 Q200,120 160,150 Z" fill="#ff4d6d"/>
+            <circle cx="200" cy="145" r="25" fill="#ff758f"/>
+            <circle cx="200" cy="145" r="12" fill="#ffb3c1"/>
+        </svg>
+
+        <p>Durante la Edad Media, los monasterios se encargaron de preservar diferentes tipos de rosas con fines terapéuticos. No fue hasta los siglos XVIII y XIX cuando las rosas asiáticas llegaron a Europa, lo que permitió a los botánicos realizar cruces constantes, dando origen a los miles de híbridos modernos que conocemos y apreciamos hoy en día.</p>
+    </section>
+
+    <section>
+        <h2>2. Clasificación de las Rosas</h2>
+        <p>Debido a la inmensa cantidad de cruces genéticos, el universo de las rosas se divide generalmente en tres grandes grupos estructurados:</p>
+        <ul>
+            <li><strong>Rosas Silvestres:</strong> Aquellas especies originales que crecen de manera natural en la naturaleza, sin intervención humana. Suelen florecer una sola vez al año y poseen cinco pétalos simples.</li>
+            <li><strong>Rosales Antiguos:</strong> Variedades surgidas antes del año 1867. Son arbustos muy fuertes, resistentes a enfermedades y con un aroma sumamente espeso e inconfundible, aunque su periodo de floración suele ser corto.</li>
+            <li><strong>Rosales Modernos:</strong> Aquellos introducidos después de 1867 (año en que se creó el primer Híbrido de Té). Son las reinas de los jardines actuales ya que son capaces de florecer continuamente a lo largo de todo el año.</li>
+        </ul>
+
+        <svg class="foto-rosa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 350">
+            <rect width="100%" height="100%" fill="#1e1216"/>
+            <path d="M200,160 Q210,250 195,350" stroke="#1b4332" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M200,230 Q130,200 150,170 Q180,180 198,220" fill="#2d6a4f"/>
+            <circle cx="200" cy="150" r="75" fill="#ff758f"/>
+            <path d="M140,130 Q160,85 200,95 Q240,85 260,130 Q200,160 140,130 Z" fill="#ff85a2"/>
+            <path d="M135,140 Q120,195 170,215 Q200,175 135,140 Z" fill="#ffb3c1"/>
+            <path d="M265,140 Q280,195 230,215 Q200,175 265,140 Z" fill="#ff85a2"/>
+            <path d="M160,150 Q200,220 240,150 Q200,120 160,150 Z" fill="#fbc4ab"/>
+            <circle cx="200" cy="145" r="22" fill="#ffe5ec"/>
+            <circle cx="200" cy="145" r="10" fill="#ffffff"/>
+        </svg>
+    </section>
+
+    <section>
+        <h2>3. Cuidados Esenciales y Significado de los Colores</h2>
+        <p>Para mantener un rosal radiante y saludable se requiere prestar atención a tres factores críticos: una exposición solar directa de al menos 6 horas diarias, un suelo bien drenado que evite la acumulación excesiva de humedad en las raíces, y podas anuales estratégicas para retirar la madera muerta y promover brotes nuevos.</p>
+        
+        <svg class="foto-rosa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 350">
+            <rect width="100%" height="100%" fill="#1e1216"/>
+            <path d="M200,160 Q190,260 200,350" stroke="#2d6a4f" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M200,250 Q270,230 250,190 Q220,190 202,240" fill="#40916c"/>
+            <circle cx="200" cy="150" r="75" fill="#d4a373"/>
+            <path d="M140,130 Q160,80 200,90 Q240,80 260,130 Q200,160 140,130 Z" fill="#eccc68"/>
+            <path d="M135,140 Q120,190 170,210 Q200,170 135,140 Z" fill="#ffa502"/>
+            <path d="M265,140 Q280,190 230,210 Q200,170 265,140 Z" fill="#eccc68"/>
+            <path d="M160,150 Q200,220 240,150 Q200,120 160,150 Z" fill="#ff7f50"/>
+            <circle cx="200" cy="145" r="23" fill="#fff200"/>
+            <circle cx="200" cy="145" r="11" fill="#ffffff"/>
+        </svg>
+
+        <p>Por otra parte, el color de los pétalos comunica mensajes específicos en la psicología humana. La rosa roja es el emblema global del amor pasional; la blanca representa la pureza y los nuevos comienzos; la amarilla simboliza la amistad y la alegría, mientras que la rosa rosada expresa gratitud y profunda simpatía.</p>
+        
+        <svg class="foto-rosa" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 350">
+            <rect width="100%" height="100%" fill="#1e1216"/>
+            <path d="M200,160 Q185,255 205,350" stroke="#1b4332" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <circle cx="200" cy="150" r="75" fill="#ced6e0"/>
+            <path d="M140,130 Q160,80 200,90 Q240,80 260,130 Q200,160 140,130 Z" fill="#f1f2f6"/>
+            <path d="M135,140 Q120,190 170,210 Q200,170 135,140 Z" fill="#ffffff"/>
+            <path d="M265,140 Q280,190 230,210 Q200,170 265,140 Z" fill="#f1f2f6"/>
+            <path d="M160,150 Q200,220 240,150 Q200,120 160,150 Z" fill="#ffffff"/>
+            <circle cx="200" cy="145" r="20" fill="#f1f2f6"/>
+            <circle cx="200" cy="145" r="9" fill="#dfe4ea"/>
+        </svg>
+    </section>
+
+    <section>
+        <h2>4. Club de Amantes de las Rosas</h2>
+        <p>Completa el siguiente formulario estructurado de exactamente 10 preguntas:</p>
+        
+        <form action="#" method="POST">
+            <div class="grupo-campo">
+                <label for="nombre">1. Nombre Completo:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required>
+            </div>
+
+            <div class="grupo-campo">
+                <label for="correo">2. Correo Electrónico:</label>
+                <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+            </div>
+
+            <div class="grupo-campo">
+                <label for="variedad">3. ¿Cuál es tu variedad favorita de rosa?</label>
+                <select id="variedad" name="variedad">
+                    <option value="hibrido-te">Híbridos de Té</option>
+                    <option value="rosal-cargo">Rosales Trepadores</option>
+                    <option value="mini-rosa">Rosas Miniatura o Pitiminí</option>
+                    <option value="antiguas">Rosas Antiguas de Aroma Intenso</option>
+                </select>
+            </div>
+
+            <div class="grupo-campo">
+                <label for="color">4. ¿Qué color de rosa prefieres?</label>
+                <select id="color" name="color">
+                    <option value="rojo">Rojo Pasión</option>
+                    <option value="blanco">Blanco Pureza</option>
+                    <option value="amarillo">Amarillo Energía</option>
+                    <option value="rosado">Rosado Gratitud</option>
+                </select>
+            </div>
+
+            <div class="grupo-campo">
+                <label>5. ¿Tienes experiencia cultivando rosales?</label>
+                <div class="grupo-opciones">
+                    <label><input type="radio" name="experiencia" value="si" required> Sí, tengo experiencia</label>
+                    <label><input type="radio" name="experiencia" value="no"> No, soy principiante</label>
+                </div>
+            </div>
+
+            <div class="grupo-campo">
+                <label for="cantidad">6. ¿Cuántos ejemplares de rosales tienes actualmente?</label>
+                <input type="number" id="cantidad" name="cantidad" min="0" max="500" placeholder="Ej. 4">
+            </div>
+
+            <div class="grupo-campo">
+                <label>7. ¿Dónde cultivas o planeas ubicar tus plantas? (Elige las que apliquen):</label>
+                <div class="grupo-opciones">
+                    <label><input type="checkbox" name="lugar" value="jardin"> Jardín</label>
+                    <label><input type="checkbox" name="lugar" value="maceta"> Macetas</label>
+                    <label><input type="checkbox" name="lugar" value="balcon"> Balcón / Terraza</label>
+                </div>
+            </div>
+
+            <div class="grupo-campo">
+                <label for="interes">8. Califica tu nivel de interés por los talleres de cuidado y poda avanzada (1 al 10):</label>
+                <input type="range" id="interes" name="interes" min="1" max="10" value="6">
+                <div style="display: flex; justify-content: space-between; font-size: 13px; color: #d3d3d3; padding: 0 5px;">
+                    <span>Básico</span>
+                    <span>Avanzado</span>
+                </div>
+            </div>
+
+            <div class="grupo-campo">
+                <label for="frecuencia">9. ¿Con qué frecuencia te gustaría recibir consejos en tu correo?</label>
+                <select id="frecuencia" name="frecuencia">
+                    <option value="semanal">Semanal</option>
+                    <option value="quincenal">Quincenal</option>
+                    <option value="mensual" selected>Mensual</option>
+                </select>
+            </div>
+
+            <div class="grupo-campo">
+                <label for="comentarios">10. Déjanos cualquier duda específica o anécdota de tu jardín:</label>
+                <textarea id="comentarios" name="comentarios" placeholder="Escribe aquí tus dudas o comentarios sobre tus rosas..."></textarea>
+            </div>
+
+            <div class="grupo-campo">
+                <button type="submit" class="btn-enviar">Enviar Registro e Información</button>
+            </div>
+        </form>
+    </section>
+
+    <section>
+        <h2>5. Principales Rosaledas y Jardines Botánicos</h2>
+        <p>Usa este mapa dinámico para ubicar los jardines públicos de exhibición y los invernaderos especializados en rosas más reconocidos:</p>
+        
+        <div class="mapa-contenedor">
+            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-99.2000%2C19.4000%2C-99.1000%2C19.5000&amp;layer=mapnik"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Guía Interactiva del Mundo de las Rosas - Naturaleza, Pasión y Cuidado Botánico.</p>
+    </footer>
+
+</body>
+</html>
